@@ -1,0 +1,57 @@
+{
+  "name": "poenyx-sdk",
+  "version": "0.1.1",
+  "description": "Official SDK and CLI for the Poenyx autonomous on-chain trading platform",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "poenyx": "poenyx.js"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "poenyx.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "poenyx",
+    "trading",
+    "on-chain",
+    "robinhood-chain",
+    "defi",
+    "sdk",
+    "cli",
+    "uniswap",
+    "ai-agent",
+    "autonomous"
+  ],
+  "author": "poenyx <engineering@poenyx.com>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/poenyx/sdk.git"
+  },
+  "homepage": "https://github.com/poenyx/sdk#readme",
+  "bugs": {
+    "url": "https://github.com/poenyx/sdk/issues"
+  },
+  "devDependencies": {
+    "@types/node": "~24.0.0",
+    "typescript": "~5.9.3"
+  }
+}
