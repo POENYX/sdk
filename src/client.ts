@@ -4,10 +4,12 @@ import type {
   Agent,
   Holding,
   HealthStatus,
+  LlmTestResult,
   MarketTicker,
   PoeynxClientOptions,
   PortfolioSnapshot,
   RegisterAgentParams,
+  RegisterAgentResponse,
   VaultSummary,
   WalletInfo,
 } from './types.js';
@@ -135,7 +137,7 @@ export class PoeynxClient {
 
   readonly market = {
     /**
-     * Returns all 100 tracked tickers with live oracle prices from
+     * Returns all tracked tickers with live oracle prices from
      * Uniswap v3 pools on Robinhood Chain (chainId 4663).
      */
     tickers: (): Promise<MarketTicker[]> => this.get('/market/tickers'),
@@ -181,9 +183,9 @@ export class PoeynxClient {
 
     /**
      * Register a new agent on the Poenyx platform.
-     * Returns the new agent's numeric ID.
+     * Returns the new agent's details including its numeric ID.
      */
-    register: (params: RegisterAgentParams): Promise<{ agentId: number }> =>
+    register: (params: RegisterAgentParams): Promise<RegisterAgentResponse> =>
       this.post('/agents/register', params),
 
     /** Pause agent — the simulation loop skips paused agents. */
@@ -200,15 +202,27 @@ export class PoeynxClient {
      */
     setDryRun: (id: number, isDryRun: boolean): Promise<void> =>
       this.post('/agent/dry-run', { agentId: id, isDryRun }),
+
+    /**
+     * Test an LLM endpoint from the Poenyx server.
+     * Sends a one-word test prompt and returns latency + model reply.
+     * The API key is resolved server-side from `apiKeyEnvVar` — it must
+     * already be set as a Poenyx server secret.
+     */
+    testLlm: (params: {
+      endpoint:     string;
+      modelName:    string;
+      apiKeyEnvVar?: string;
+    }): Promise<LlmTestResult> =>
+      this.post('/agents/test-llm', params),
   };
 
   // ── Wallet ───────────────────────────────────────────────────────────────────
 
   readonly wallet = {
     /**
-     * Returns the on-chain address derived from the platform signing key
-     * (AGENT_PRIVATE_KEY_1). Fund this wallet with USDG on Robinhood Chain
-     * before enabling LIVE mode.
+     * Returns the on-chain address derived from the platform signing key.
+     * Fund this wallet with USDG on Robinhood Chain before enabling LIVE mode.
      */
     address: (): Promise<WalletInfo> => this.get('/agent/wallet'),
   };

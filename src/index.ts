@@ -5,10 +5,12 @@ export type {
   Agent,
   Holding,
   HealthStatus,
+  LlmTestResult,
   MarketTicker,
   PoeynxClientOptions,
   PortfolioSnapshot,
   RegisterAgentParams,
+  RegisterAgentResponse,
   VaultSummary,
   WalletInfo,
 } from './types.js';
